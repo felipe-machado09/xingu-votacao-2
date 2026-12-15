@@ -12,7 +12,7 @@
             class="w-auto max-w-[92vw] h-[18rem] sm:h-72 md:h-80 mx-auto mb-4 object-contain"
         >
         <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">Cadastro de Empresa</h1>
-        <p class="text-gray-600">Cadastre sua empresa e escolha as categorias em que deseja participar. Os campos com * são obrigatórios.</p>
+        <p class="text-gray-600">Cadastre sua empresa e escolha as categorias em que deseja participar.</p>
     </div>
 
     @if($regulationUrl = \App\Models\LandingPageSection::regulationUrl())

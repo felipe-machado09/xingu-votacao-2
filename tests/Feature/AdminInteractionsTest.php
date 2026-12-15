@@ -203,6 +203,7 @@ class AdminInteractionsTest extends TestCase
                 'year' => 2027, 'end_date' => now()->addMonth()->toDateTimeString(),
                 'logo' => UploadedFile::fake()->image('logo.png'),
                 'regulation' => UploadedFile::fake()->create('regulamento.pdf', 32, 'application/pdf'),
+                'home_mode' => LandingPageSection::HOME_REGISTRATION,
                 'company_registration_enabled' => true,
                 'company_registration_ends_at' => now()->addMonth()->toDateTimeString(),
                 'randomize_companies' => true,
@@ -210,6 +211,7 @@ class AdminInteractionsTest extends TestCase
             ->call('save')->assertHasNoFormErrors();
         $campaign = LandingPageSection::getByKey('campaign');
         $this->assertSame(2027, LandingPageSection::campaignYear());
+        $this->assertSame(LandingPageSection::HOME_REGISTRATION, LandingPageSection::homeMode());
         Storage::disk('public')->assertExists($campaign->image);
         Storage::disk('public')->assertExists($campaign->document_path);
         $this->get('/')->assertOk()->assertSee($campaign->image)->assertSee('Inscrições abertas');

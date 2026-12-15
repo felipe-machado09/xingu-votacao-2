@@ -23,6 +23,7 @@ class DynamicAwardRequirementsTest extends TestCase
         LandingPageSection::where('key', 'campaign')->update([
             'metadata' => [
                 'year' => 2026,
+                'home_mode' => LandingPageSection::HOME_VOTING,
                 'company_registration_enabled' => false,
             ],
         ]);

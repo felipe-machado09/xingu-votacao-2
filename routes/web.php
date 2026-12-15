@@ -11,10 +11,13 @@ use App\Http\Controllers\MagicLinkController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\VoteController;
 use App\Http\Controllers\AwardDrawController;
+use App\Http\Controllers\WinnersController;
+use App\Models\LandingPageSection;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/home', [HomeController::class, 'index'])->name('home.old');
+Route::get('/vencedores', [WinnersController::class, 'index'])->name('winners');
 
 // Tela de Sorteio para TV (somente admin logado)
 Route::middleware(['auth'])->group(function () {
@@ -83,6 +86,14 @@ Route::get('/sitemap.xml', function () {
     $content .= '<changefreq>daily</changefreq>';
     $content .= '<priority>1.0</priority>';
     $content .= '</url>';
+
+    if (LandingPageSection::isHomeMode(LandingPageSection::HOME_RESULTS)) {
+        $content .= '<url>';
+        $content .= '<loc>https://melhores.valedoxingu.com.br/vencedores</loc>';
+        $content .= '<changefreq>weekly</changefreq>';
+        $content .= '<priority>0.9</priority>';
+        $content .= '</url>';
+    }
 
     // Página de votação
     $content .= '<url>';

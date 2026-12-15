@@ -6,6 +6,18 @@ use Illuminate\Database\Eloquent\Model;
 
 class LandingPageSection extends Model
 {
+    public const HOME_REGISTRATION = 'registration';
+
+    public const HOME_VOTING = 'voting';
+
+    public const HOME_RESULTS = 'results';
+
+    public const HOME_MODES = [
+        self::HOME_REGISTRATION,
+        self::HOME_VOTING,
+        self::HOME_RESULTS,
+    ];
+
     protected $fillable = [
         'key',
         'title',
@@ -26,6 +38,18 @@ class LandingPageSection extends Model
     public static function getByKey(string $key): ?self
     {
         return static::where('key', $key)->where('is_active', true)->first();
+    }
+
+    public static function homeMode(): string
+    {
+        $mode = static::getByKey('campaign')?->metadata['home_mode'] ?? self::HOME_REGISTRATION;
+
+        return in_array($mode, self::HOME_MODES, true) ? $mode : self::HOME_REGISTRATION;
+    }
+
+    public static function isHomeMode(string $mode): bool
+    {
+        return static::homeMode() === $mode;
     }
 
     public static function logoUrl(): string

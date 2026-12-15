@@ -37,6 +37,7 @@ class CampaignTest extends TestCase
     {
         $this->configure([
             'year' => 2027,
+            'home_mode' => LandingPageSection::HOME_REGISTRATION,
             'company_registration_enabled' => true,
             'company_registration_ends_at' => now()->addDay()->toDateTimeString(),
         ], ['image' => 'campaign-logos/2027.png', 'document_path' => 'regulations/2027.pdf']);
@@ -48,12 +49,32 @@ class CampaignTest extends TestCase
         $this->get('/')->assertSee('Inscrições abertas para os Melhores do Ano 2027')->assertDontSee('old-logo.png');
         $this->configure([
             'year' => 2027,
+            'home_mode' => LandingPageSection::HOME_VOTING,
             'company_registration_enabled' => false,
             'company_registration_ends_at' => now()->subDay()->toDateTimeString(),
         ], ['image' => 'campaign-logos/2027.png', 'document_path' => 'regulations/2027.pdf']);
         $this->get('/')->assertSee('Participe em 2027');
         $this->get('/vencedores')->assertNotFound();
         $this->get('/sitemap.xml')->assertOk()->assertDontSee('/vencedores');
+    }
+
+    public function test_home_mode_switches_between_registration_voting_and_results(): void
+    {
+        LandingPageSection::create(['key' => 'hero', 'title' => 'Participe em {ano}', 'is_active' => true]);
+
+        $this->configure(['year' => 2026, 'home_mode' => LandingPageSection::HOME_REGISTRATION]);
+        $this->get('/')->assertOk()->assertSee('Inscrições abertas para os Melhores do Ano 2026');
+        $this->get('/vencedores')->assertNotFound();
+        $this->get('/sitemap.xml')->assertDontSee('/vencedores');
+
+        $this->configure(['year' => 2026, 'home_mode' => LandingPageSection::HOME_VOTING]);
+        $this->get('/')->assertOk()->assertSee('Participe em 2026');
+        $this->get('/vencedores')->assertNotFound();
+
+        $this->configure(['year' => 2026, 'home_mode' => LandingPageSection::HOME_RESULTS]);
+        $this->get('/')->assertOk()->assertSee('vencedores', false);
+        $this->get('/vencedores')->assertOk();
+        $this->get('/sitemap.xml')->assertOk()->assertSee('/vencedores');
     }
 
     public function test_company_registration_accepts_only_the_requested_business_fields(): void
@@ -81,7 +102,10 @@ class CampaignTest extends TestCase
 
     public function test_company_registration_can_be_disabled_from_admin_settings(): void
     {
-        $this->configure(['company_registration_enabled' => false]);
+        $this->configure([
+            'home_mode' => LandingPageSection::HOME_VOTING,
+            'company_registration_enabled' => false,
+        ]);
         $this->get('/empresa/cadastro')->assertNotFound();
         $this->get('/')->assertDontSee('Cadastre sua empresa');
     }
@@ -198,12 +222,14 @@ class CampaignTest extends TestCase
                 'end_date' => null,
                 'logo' => null,
                 'regulation' => null,
+                'home_mode' => LandingPageSection::HOME_VOTING,
                 'company_registration_enabled' => false,
                 'company_registration_ends_at' => now()->subDay()->toDateTimeString(),
                 'randomize_companies' => false,
             ])
             ->call('save')->assertHasNoFormErrors();
         $this->assertSame(2028, LandingPageSection::campaignYear());
+        $this->assertSame(LandingPageSection::HOME_VOTING, LandingPageSection::homeMode());
         $this->assertFalse(LandingPageSection::campaignOption('company_registration_enabled'));
         $this->get('/')->assertOk()->assertSee('2028');
     }

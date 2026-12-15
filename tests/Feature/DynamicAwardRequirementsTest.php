@@ -20,7 +20,12 @@ class DynamicAwardRequirementsTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
-        LandingPageSection::where('key', 'campaign')->update(['metadata' => ['year' => 2026]]);
+        LandingPageSection::where('key', 'campaign')->update([
+            'metadata' => [
+                'year' => 2026,
+                'company_registration_enabled' => false,
+            ],
+        ]);
     }
 
     public function test_each_award_displays_its_configured_threshold_and_progress(): void

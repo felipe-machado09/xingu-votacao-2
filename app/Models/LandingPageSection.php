@@ -59,4 +59,22 @@ class LandingPageSection extends Model
     {
         return (bool) (static::getByKey('campaign')?->metadata[$key] ?? $default);
     }
+
+    public static function companyRegistrationEndsAt(): \Illuminate\Support\Carbon
+    {
+        $date = static::getByKey('campaign')?->metadata['company_registration_ends_at'] ?? null;
+
+        return $date
+            ? \Illuminate\Support\Carbon::parse($date)
+            : \Illuminate\Support\Carbon::parse('2026-12-31 23:59:00');
+    }
+
+    public static function isCompanyRegistrationOpen(): bool
+    {
+        if (! static::campaignOption('company_registration_enabled')) {
+            return false;
+        }
+
+        return now()->lte(static::companyRegistrationEndsAt());
+    }
 }

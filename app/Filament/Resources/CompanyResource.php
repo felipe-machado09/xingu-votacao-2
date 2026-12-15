@@ -5,6 +5,7 @@ namespace App\Filament\Resources;
 use App\Filament\Resources\CompanyResource\Pages;
 use App\Models\Company;
 use Filament\Forms;
+use Filament\Notifications\Notification;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Actions;
@@ -13,6 +14,8 @@ use Filament\Schemas\Components\Section;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class CompanyResource extends Resource
 {
@@ -193,6 +196,7 @@ class CompanyResource extends Resource
                         ]))),
             ])
             ->actions([
+                static::downloadLogoAction()->label('Baixar logo'),
                 Actions\Action::make('report')
                     ->label('Relatório')
                     ->icon('heroicon-o-chart-bar')
@@ -206,6 +210,30 @@ class CompanyResource extends Resource
                     Actions\DeleteBulkAction::make(),
                 ]),
             ]);
+    }
+
+    public static function downloadLogoAction(): Actions\Action
+    {
+        return Actions\Action::make('downloadLogo')
+            ->label('Baixar logomarca')
+            ->icon('heroicon-o-arrow-down-tray')
+            ->action(function (Company $record) {
+                $path = is_array($record->logo_path) ? ($record->logo_path[0] ?? null) : $record->logo_path;
+
+                if (! is_string($path) || $path === '' || ! Storage::disk('public')->exists($path)) {
+                    Notification::make()
+                        ->title('Logomarca não encontrada')
+                        ->body('Cadastre a logomarca da empresa para baixar.')
+                        ->danger()
+                        ->send();
+
+                    return null;
+                }
+
+                $name = (Str::slug($record->display_name) ?: 'empresa').'-logo.'.pathinfo($path, PATHINFO_EXTENSION);
+
+                return Storage::disk('public')->download($path, $name);
+            });
     }
 
     public static function getRelations(): array

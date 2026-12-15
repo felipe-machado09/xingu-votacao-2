@@ -203,14 +203,16 @@ class AdminInteractionsTest extends TestCase
                 'year' => 2027, 'end_date' => now()->addMonth()->toDateTimeString(),
                 'logo' => UploadedFile::fake()->image('logo.png'),
                 'regulation' => UploadedFile::fake()->create('regulamento.pdf', 32, 'application/pdf'),
-                'company_registration_enabled' => true, 'randomize_companies' => true,
+                'company_registration_enabled' => true,
+                'company_registration_ends_at' => now()->addMonth()->toDateTimeString(),
+                'randomize_companies' => true,
             ])
             ->call('save')->assertHasNoFormErrors();
         $campaign = LandingPageSection::getByKey('campaign');
         $this->assertSame(2027, LandingPageSection::campaignYear());
         Storage::disk('public')->assertExists($campaign->image);
         Storage::disk('public')->assertExists($campaign->document_path);
-        $this->get('/')->assertOk()->assertSee($campaign->image)->assertSee($campaign->document_path);
+        $this->get('/')->assertOk()->assertSee($campaign->image)->assertSee('Inscrições abertas');
     }
 
     public function test_save_and_create_another_and_bulk_delete_actions(): void

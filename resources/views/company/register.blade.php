@@ -5,7 +5,7 @@
 @section('content')
 <div class="max-w-2xl mx-auto px-4">
     <div class="text-center mb-8">
-        <img src="{{ \App\Models\LandingPageSection::logoUrl() }}" alt="Melhores do Ano" class="h-20 sm:h-24 mx-auto mb-4">
+        <img src="{{ \App\Models\LandingPageSection::logoUrl() }}" alt="Melhores do Ano" class="h-28 sm:h-36 mx-auto mb-4">
         <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">Cadastro de Empresa</h1>
         <p class="text-gray-600">Cadastre sua empresa e escolha as categorias em que deseja participar. Os campos com * são obrigatórios.</p>
     </div>

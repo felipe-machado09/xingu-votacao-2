@@ -38,6 +38,7 @@ class CampaignSettings extends Page
             'end_date' => LandingPageSection::votingEndsAt(),
             'regulation' => $campaign?->document_path ?? LandingPageSection::getByKey('regulation')?->document_path,
             'company_registration_enabled' => LandingPageSection::campaignOption('company_registration_enabled'),
+            'company_registration_ends_at' => LandingPageSection::companyRegistrationEndsAt(),
             'randomize_companies' => LandingPageSection::campaignOption('randomize_companies'),
         ]);
     }
@@ -60,6 +61,9 @@ class CampaignSettings extends Page
                         ->native(false)->displayFormat('d/m/Y H:i')
                         ->helperText('A votação será bloqueada automaticamente nesta data e hora. Sem data, valem os prazos das categorias.'),
                     Toggle::make('company_registration_enabled')->label('Permitir cadastro público de empresas'),
+                    DateTimePicker::make('company_registration_ends_at')->label('Fim das inscrições de empresas')->seconds(false)
+                        ->native(false)->displayFormat('d/m/Y H:i')
+                        ->helperText('Até esta data a home mostra a página de inscrições. Depois, volta para a landing de votação.'),
                     Toggle::make('randomize_companies')->label('Embaralhar empresas ao abrir a categoria'),
                 ]),
         ]);
@@ -78,6 +82,7 @@ class CampaignSettings extends Page
                 'year' => (int) $data['year'],
                 'end_date' => $data['end_date'],
                 'company_registration_enabled' => $data['company_registration_enabled'],
+                'company_registration_ends_at' => $data['company_registration_ends_at'],
                 'randomize_companies' => $data['randomize_companies'],
             ],
         ]);

@@ -35,13 +35,23 @@ class CampaignTest extends TestCase
 
     public function test_public_pages_follow_the_configured_edition_logo_and_regulation(): void
     {
-        $this->configure(['year' => 2027], ['image' => 'campaign-logos/2027.png', 'document_path' => 'regulations/2027.pdf']);
+        $this->configure([
+            'year' => 2027,
+            'company_registration_enabled' => true,
+            'company_registration_ends_at' => now()->addDay()->toDateTimeString(),
+        ], ['image' => 'campaign-logos/2027.png', 'document_path' => 'regulations/2027.pdf']);
         LandingPageSection::create(['key' => 'hero', 'title' => 'Participe em {ano}', 'is_active' => true, 'image' => 'old-logo.png']);
         foreach (['/', '/vote', '/login', '/register', '/empresa/cadastro'] as $path) {
             $this->get($path)->assertOk()->assertSee('2027')->assertSee('campaign-logos/2027.png')
                 ->assertSee('regulations/2027.pdf')->assertDontSee('/vencedores');
         }
-        $this->get('/')->assertSee('Participe em 2027')->assertDontSee('old-logo.png');
+        $this->get('/')->assertSee('Inscrições abertas para os Melhores do Ano 2027')->assertDontSee('old-logo.png');
+        $this->configure([
+            'year' => 2027,
+            'company_registration_enabled' => false,
+            'company_registration_ends_at' => now()->subDay()->toDateTimeString(),
+        ], ['image' => 'campaign-logos/2027.png', 'document_path' => 'regulations/2027.pdf']);
+        $this->get('/')->assertSee('Participe em 2027');
         $this->get('/vencedores')->assertNotFound();
         $this->get('/sitemap.xml')->assertOk()->assertDontSee('/vencedores');
     }
@@ -183,7 +193,15 @@ class CampaignTest extends TestCase
         $admin->givePermissionTo(Permission::findOrCreate('Update:LandingPageSection', 'web'));
         $this->actingAs($admin);
         Livewire::test(CampaignSettings::class)
-            ->fillForm(['year' => 2028, 'end_date' => null, 'logo' => null, 'regulation' => null, 'company_registration_enabled' => false, 'randomize_companies' => false])
+            ->fillForm([
+                'year' => 2028,
+                'end_date' => null,
+                'logo' => null,
+                'regulation' => null,
+                'company_registration_enabled' => false,
+                'company_registration_ends_at' => now()->subDay()->toDateTimeString(),
+                'randomize_companies' => false,
+            ])
             ->call('save')->assertHasNoFormErrors();
         $this->assertSame(2028, LandingPageSection::campaignYear());
         $this->assertFalse(LandingPageSection::campaignOption('company_registration_enabled'));

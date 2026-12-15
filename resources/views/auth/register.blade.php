@@ -75,10 +75,10 @@
     <!-- Header -->
     <header class="bg-white shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16 sm:h-20">
+            <div class="flex justify-between items-center h-20 sm:h-24">
                 <div class="flex items-center">
                     <a href="{{ route('home') }}">
-                        <img src="{{ \App\Models\LandingPageSection::logoUrl() }}" alt="Logomarca Melhores do Ano" class="h-10 sm:h-16">
+                        <img src="{{ \App\Models\LandingPageSection::logoUrl() }}" alt="Logomarca Melhores do Ano" class="h-14 sm:h-20">
                     </a>
                 </div>
                 <nav class="flex items-center space-x-3 sm:space-x-6">
@@ -95,7 +95,7 @@
             <div class="bg-white rounded-2xl shadow-2xl p-4 sm:p-8 md:p-10 animate-slide-up">
                 <!-- Logo -->
                 <div class="text-center mb-6 sm:mb-8">
-                    <img src="{{ \App\Models\LandingPageSection::logoUrl() }}" alt="Logomarca Melhores do Ano" class="h-16 sm:h-20 mx-auto mb-4 sm:mb-6">
+                    <img src="{{ \App\Models\LandingPageSection::logoUrl() }}" alt="Logomarca Melhores do Ano" class="h-28 sm:h-36 mx-auto mb-4 sm:mb-6">
                     <h1 class="text-2xl sm:text-3xl font-extrabold text-gray-900 mb-2">Cadastrar-se</h1>
                     <p class="text-gray-600 text-sm sm:text-base">Preencha seus dados para começar a votar</p>
                 </div>

@@ -196,16 +196,16 @@
     <!-- Header -->
     <header class="bg-white shadow-sm sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16 sm:h-20">
+            <div class="flex justify-between items-center h-20 sm:h-24">
                 <div class="flex items-center">
-                    <img src="{{ \App\Models\LandingPageSection::logoUrl() }}" alt="Logomarca Melhores do Ano" class="h-10 sm:h-16">
+                    <img src="{{ \App\Models\LandingPageSection::logoUrl() }}" alt="Logomarca Melhores do Ano" class="h-14 sm:h-20">
                 </div>
                 <!-- Mobile menu button -->
                 <button type="button" aria-label="Abrir menu de navegação" aria-controls="mobile-menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded', !document.getElementById('mobile-menu').classList.toggle('hidden'))" class="md:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-red-500">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
                 </button>
                 <nav class="hidden md:flex items-center space-x-6">
-                    @if(\App\Models\LandingPageSection::campaignOption('company_registration_enabled'))
+                    @if(\App\Models\LandingPageSection::isCompanyRegistrationOpen())
                         <a href="{{ route('company.register') }}" class="text-gray-700 hover:text-red-600 font-medium">Cadastre sua empresa</a>
                     @endif
                     @if(session('audience_id'))
@@ -225,7 +225,7 @@
         <!-- Mobile Menu -->
         <div id="mobile-menu" class="hidden md:hidden border-t border-gray-200 bg-white">
             <div class="px-4 py-3 space-y-2">
-                @if(\App\Models\LandingPageSection::campaignOption('company_registration_enabled'))
+                @if(\App\Models\LandingPageSection::isCompanyRegistrationOpen())
                     <a href="{{ route('company.register') }}" class="block py-2 text-gray-700 hover:text-red-600 font-medium">Cadastre sua empresa</a>
                 @endif
                 @if(session('audience_id'))
@@ -287,7 +287,7 @@
             <div class="text-center">
                 <!-- Logo -->
                 <div class="mb-10 animate-fade-in">
-                    <img src="{{ \App\Models\LandingPageSection::logoUrl() }}" alt="Logomarca Melhores do Ano" class="h-20 sm:h-32 md:h-40 mx-auto drop-shadow-lg">
+                    <img src="{{ \App\Models\LandingPageSection::logoUrl() }}" alt="Logomarca Melhores do Ano" class="h-36 sm:h-48 md:h-56 mx-auto drop-shadow-lg">
                 </div>
 
                 <!-- Headline -->
@@ -692,7 +692,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 sm:gap-12 mb-12">
                 <!-- Logo -->
                 <div class="md:col-span-1">
-                    <img src="{{ \App\Models\LandingPageSection::logoUrl() }}" alt="Logomarca Melhores do Ano" class="h-20 mb-6">
+                    <img src="{{ \App\Models\LandingPageSection::logoUrl() }}" alt="Logomarca Melhores do Ano" class="h-28 mb-6">
                     <p class="text-sm text-gray-600 leading-relaxed">
                         O prêmio que reconhece os melhores de Altamira através do voto popular.
                     </p>

@@ -13,6 +13,7 @@ class EditCompany extends EditRecord
     protected function getHeaderActions(): array
     {
         return [
+            CompanyResource::downloadLogoAction(),
             Actions\DeleteAction::make(),
         ];
     }

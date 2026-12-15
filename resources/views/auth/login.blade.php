@@ -62,10 +62,10 @@
     <!-- Header -->
     <header class="bg-white shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16 sm:h-20">
+            <div class="flex justify-between items-center h-20 sm:h-24">
                 <div class="flex items-center">
                     <a href="{{ route('home') }}">
-                        <img src="{{ \App\Models\LandingPageSection::logoUrl() }}" alt="Logomarca Melhores do Ano" class="h-10 sm:h-16">
+                        <img src="{{ \App\Models\LandingPageSection::logoUrl() }}" alt="Logomarca Melhores do Ano" class="h-14 sm:h-20">
                     </a>
                 </div>
                 <nav class="flex items-center space-x-3 sm:space-x-6">

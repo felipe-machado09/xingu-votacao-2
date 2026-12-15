@@ -25,15 +25,21 @@ class HomeController extends Controller
             }
         }
 
+        $sponsors = Sponsor::where('is_active', true)
+            ->orderBy('order')
+            ->get();
+
+        if (LandingPageSection::isCompanyRegistrationOpen()) {
+            $registrationEndDate = LandingPageSection::companyRegistrationEndsAt()->toIso8601String();
+
+            return view('inscriptions', compact('sections', 'sponsors', 'registrationEndDate'));
+        }
+
         $categories = Category::open()->with('companies')->limit(6)->get();
 
         $awards = Award::currentYear()->where('is_active', true)->get();
         $awards = $awards->filter(fn (Award $award) => $award->hasRemainingQuantity() && $award->requiredVotes() > 0);
         $minimumPrizeVotes = $awards->min(fn (Award $award) => $award->requiredVotes());
-
-        $sponsors = Sponsor::where('is_active', true)
-            ->orderBy('order')
-            ->get();
 
         $votingEndDate = LandingPageSection::votingEndsAt() ?? Category::where('is_active', true)
             ->whereNotNull('voting_ends_at')

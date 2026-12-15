@@ -12,7 +12,7 @@ class CompanyRegisterController extends Controller
 {
     public function show()
     {
-        abort_unless(\App\Models\LandingPageSection::campaignOption('company_registration_enabled'), 404);
+        abort_unless(\App\Models\LandingPageSection::isCompanyRegistrationOpen(), 404);
         $categories = Category::where('is_active', true)
             ->orderBy('category_group')
             ->orderBy('name')
@@ -26,7 +26,7 @@ class CompanyRegisterController extends Controller
 
     public function store(CompanyRegisterRequest $request)
     {
-        abort_unless(\App\Models\LandingPageSection::campaignOption('company_registration_enabled'), 404);
+        abort_unless(\App\Models\LandingPageSection::isCompanyRegistrationOpen(), 404);
         $data = $request->validated();
         $logoPath = $request->file('logo_path')->store('company-logos', 'public');
         try {

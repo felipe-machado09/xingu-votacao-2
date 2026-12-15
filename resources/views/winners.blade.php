@@ -61,9 +61,6 @@
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NMQC4WVT"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
-    <!-- Countdown -->
-    <x-countdown />
-
     <!-- Header -->
     <header class="bg-white shadow-sm sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

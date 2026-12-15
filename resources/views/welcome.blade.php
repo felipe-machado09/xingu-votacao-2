@@ -198,7 +198,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20 sm:h-24">
                 <div class="flex items-center">
-                    <img src="{{ \App\Models\LandingPageSection::logoUrl() }}" alt="Logomarca Melhores do Ano" class="h-14 sm:h-20">
+                    <img src="{{ \App\Models\LandingPageSection::lightLogoUrl() }}" alt="Logomarca Melhores do Ano" class="h-14 sm:h-20">
                 </div>
                 <!-- Mobile menu button -->
                 <button type="button" aria-label="Abrir menu de navegação" aria-controls="mobile-menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded', !document.getElementById('mobile-menu').classList.toggle('hidden'))" class="md:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-red-500">
@@ -287,7 +287,7 @@
             <div class="text-center">
                 <!-- Logo -->
                 <div class="mb-10 animate-fade-in">
-                    <img src="{{ \App\Models\LandingPageSection::logoUrl() }}" alt="Logomarca Melhores do Ano" class="h-36 sm:h-48 md:h-56 mx-auto drop-shadow-lg">
+                    <img src="{{ \App\Models\LandingPageSection::lightLogoUrl() }}" alt="Logomarca Melhores do Ano" class="h-36 sm:h-48 md:h-56 mx-auto drop-shadow-lg">
                 </div>
 
                 <!-- Headline -->
@@ -674,7 +674,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 sm:gap-12 mb-12">
                 <!-- Logo -->
                 <div class="md:col-span-1">
-                    <img src="{{ \App\Models\LandingPageSection::logoUrl() }}" alt="Logomarca Melhores do Ano" class="h-28 mb-6">
+                    <img src="{{ \App\Models\LandingPageSection::lightLogoUrl() }}" alt="Logomarca Melhores do Ano" class="h-28 mb-6">
                     <p class="text-sm text-gray-600 leading-relaxed">
                         O prêmio que reconhece os melhores de Altamira através do voto popular.
                     </p>

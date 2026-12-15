@@ -65,7 +65,7 @@
             <div class="flex justify-between items-center h-20 sm:h-24">
                 <div class="flex items-center">
                     <a href="{{ route('home') }}">
-                        <img src="{{ \App\Models\LandingPageSection::logoUrl() }}" alt="Logomarca Melhores do Ano" class="h-14 sm:h-20">
+                        <img src="{{ \App\Models\LandingPageSection::lightLogoUrl() }}" alt="Logomarca Melhores do Ano" class="h-14 sm:h-20">
                     </a>
                 </div>
                 <nav class="flex items-center space-x-3 sm:space-x-6">
@@ -82,7 +82,7 @@
             <div class="bg-white rounded-2xl shadow-2xl p-8 md:p-10 animate-slide-up">
                 <!-- Logo -->
                 <div class="text-center mb-8">
-                    <img src="{{ \App\Models\LandingPageSection::logoUrl() }}" alt="Logomarca Melhores do Ano" class="h-20 mx-auto mb-6">
+                    <img src="{{ \App\Models\LandingPageSection::lightLogoUrl() }}" alt="Logomarca Melhores do Ano" class="h-20 mx-auto mb-6">
                     <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-gray-900 mb-2">Entrar</h1>
                     <p class="text-gray-600">Digite seu e-mail e enviaremos um link de acesso</p>
                 </div>

@@ -67,7 +67,7 @@
             <div class="flex justify-between items-center h-16 sm:h-20">
                 <div class="flex items-center">
                     <a href="{{ route('home') }}">
-                        <img src="{{ asset('files/Logomarca Melhores do Ano 2025.webp') }}" alt="Logomarca Melhores do Ano" class="h-14 sm:h-20">
+                        <img src="{{ \App\Models\LandingPageSection::lightLogoUrl() }}" alt="Logomarca Melhores do Ano" class="h-14 sm:h-20">
                     </a>
                 </div>
                 <!-- Mobile menu button -->
@@ -109,7 +109,7 @@
     <section class="bg-gradient-to-r from-red-600 to-red-700 text-white py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center animate-fade-in">
-                <img src="{{ asset('img/Logomarca Melhores do Ano Branca.webp') }}" alt="Logo" class="h-20 sm:h-32 mx-auto mb-6 sm:mb-8">
+                <img src="{{ \App\Models\LandingPageSection::darkLogoUrl() }}" alt="Logo" class="h-20 sm:h-32 mx-auto mb-6 sm:mb-8">
                 <h1 class="text-2xl sm:text-4xl md:text-5xl font-extrabold mb-4">Melhores empresas de Altamira em 2025</h1>
                 <p class="text-base sm:text-xl md:text-2xl max-w-4xl mx-auto leading-relaxed">
                     Após um processo de votação popular, transparente e gratuito, a população de Altamira escolheu as empresas que mais se destacaram em seus segmentos ao longo de 2025.

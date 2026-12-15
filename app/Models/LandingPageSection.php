@@ -56,12 +56,19 @@ class LandingPageSection extends Model
     {
         $image = static::getByKey('campaign')?->image ?? static::getByKey('logo')?->image ?? static::getByKey('hero')?->image;
 
-        return $image ? asset('storage/'.$image) : asset('img/logo.webp');
+        return $image ? asset('storage/'.$image) : static::lightLogoUrl();
     }
 
+    /** Logo preta — fundo claro. */
+    public static function lightLogoUrl(): string
+    {
+        return asset('img/LOGOMARCA-MELHORES-DO-ANO-2026-PRETO.png');
+    }
+
+    /** Logo branca — fundo escuro. */
     public static function darkLogoUrl(): string
     {
-        return asset('img/Logomarca Melhores do Ano 2026 Branca.png');
+        return asset('img/logo-melhores-do-ano-branca.png');
     }
 
     public static function votingEndsAt(): ?\Illuminate\Support\Carbon
@@ -75,8 +82,13 @@ class LandingPageSection extends Model
     public static function regulationUrl(): ?string
     {
         $path = static::getByKey('campaign')?->document_path ?? static::getByKey('regulation')?->document_path;
+        if ($path) {
+            return asset('storage/'.$path);
+        }
 
-        return $path ? asset('storage/'.$path) : null;
+        $footerUrl = static::getByKey('footer')?->metadata['regulation_url'] ?? null;
+
+        return is_string($footerUrl) && $footerUrl !== '' ? $footerUrl : null;
     }
 
     public static function campaignYear(): int

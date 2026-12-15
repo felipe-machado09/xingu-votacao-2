@@ -10,13 +10,14 @@
     <!-- End Google Tag Manager -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'Plataforma de Votação')</title>
+    <title>@yield('title', 'Melhores do Ano - Vale do Xingu')</title>
     <link rel="icon" type="image/x-icon" href="{{ asset('logo_icon.ico') }}">
     <link rel="shortcut icon" type="image/x-icon" href="{{ asset('logo_icon.ico') }}">
     <link rel="apple-touch-icon" href="{{ \App\Models\LandingPageSection::logoUrl() }}">
     @stack('head')
     @yield('meta')
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 </head>
 <body class="bg-gray-50">
     <!-- Google Tag Manager (noscript) -->
@@ -25,48 +26,49 @@
     <!-- End Google Tag Manager (noscript) -->
     @yield('countdown')
 
-    <nav class="bg-white shadow-sm">
+    <header class="bg-white shadow-sm sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-16">
+            <div class="flex justify-between items-center h-20 sm:h-24">
                 <div class="flex items-center">
-                    <a href="{{ route('home') }}" class="text-lg sm:text-xl font-bold text-gray-900">Plataforma de Votação</a>
+                    <a href="{{ route('home') }}" class="flex items-center">
+                        {{-- Fundo claro: logo preta --}}
+                        <img
+                            src="{{ \App\Models\LandingPageSection::lightLogoUrl() }}"
+                            alt="Logomarca Melhores do Ano"
+                            class="h-16 sm:h-20 w-auto object-contain"
+                        >
+                    </a>
                 </div>
-                <!-- Mobile menu button -->
                 <button type="button" aria-label="Abrir menu de navegação" aria-controls="app-mobile-menu" aria-expanded="false" onclick="this.setAttribute('aria-expanded', !document.getElementById('app-mobile-menu').classList.toggle('hidden'))" class="md:hidden flex items-center p-2 rounded-lg text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-red-500">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
                 </button>
-                <div class="hidden md:flex items-center space-x-4">
-                    @if(session('audience_id'))
-                        <span class="text-gray-700">{{ session('audience_name') }}</span>
-                        <a href="{{ route('vote.index') }}" class="text-blue-600 hover:text-blue-800">Votar</a>
-                        <form method="POST" action="{{ route('logout') }}" class="inline">
-                            @csrf
-                            <button type="submit" class="text-gray-600 hover:text-gray-800">Sair</button>
-                        </form>
+                <nav class="hidden md:flex items-center space-x-4">
+                    @hasSection('header_nav')
+                        @yield('header_nav')
                     @else
-                        <a href="{{ route('register') }}" class="text-blue-600 hover:text-blue-800">Cadastrar</a>
-                        <a href="{{ route('login') }}" class="text-blue-600 hover:text-blue-800">Entrar</a>
+                        <a href="{{ route('home') }}" class="text-gray-700 hover:text-red-600 font-medium">Voltar ao início</a>
+                        @if($regulationUrl = \App\Models\LandingPageSection::regulationUrl())
+                            <a href="{{ $regulationUrl }}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 font-medium">
+                                Regulamento
+                            </a>
+                        @endif
                     @endif
-                </div>
+                </nav>
             </div>
         </div>
-        <!-- Mobile Menu -->
-        <div id="app-mobile-menu" class="hidden md:hidden border-t border-gray-200">
+        <div id="app-mobile-menu" class="hidden md:hidden border-t border-gray-200 bg-white">
             <div class="px-4 py-3 space-y-2">
-                @if(session('audience_id'))
-                    <span class="block py-2 text-gray-700 font-medium">{{ session('audience_name') }}</span>
-                    <a href="{{ route('vote.index') }}" class="block py-2 text-blue-600 hover:text-blue-800">Votar</a>
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button type="submit" class="block w-full text-left py-2 text-gray-600 hover:text-gray-800">Sair</button>
-                    </form>
+                @hasSection('header_nav_mobile')
+                    @yield('header_nav_mobile')
                 @else
-                    <a href="{{ route('register') }}" class="block py-2 text-blue-600 hover:text-blue-800">Cadastrar</a>
-                    <a href="{{ route('login') }}" class="block py-2 text-blue-600 hover:text-blue-800">Entrar</a>
+                    <a href="{{ route('home') }}" class="block py-2 text-gray-700 hover:text-red-600 font-medium">Voltar ao início</a>
+                    @if($regulationUrl = \App\Models\LandingPageSection::regulationUrl())
+                        <a href="{{ $regulationUrl }}" target="_blank" rel="noopener" class="block py-2 text-center bg-red-600 text-white rounded-lg hover:bg-red-700 font-medium">Regulamento</a>
+                    @endif
                 @endif
             </div>
         </div>
-    </nav>
+    </header>
 
     @if(session('success'))
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4">
@@ -92,10 +94,17 @@
         @yield('content')
     </main>
 
-    <footer class="bg-white mt-12 py-6 border-t">
-        <x-regulation-link />
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-600">
-            <p>&copy; {{ date('Y') }} Plataforma de Votação. Todos os direitos reservados.</p>
+    <footer class="bg-white mt-12 py-8 border-t">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+            @if($regulationUrl = \App\Models\LandingPageSection::regulationUrl())
+                <a href="{{ $regulationUrl }}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 text-red-600 hover:text-red-700 font-semibold underline underline-offset-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    Baixar regulamento (PDF)
+                </a>
+            @endif
+            <p class="text-gray-600 text-sm">&copy; {{ date('Y') }} Melhores do Ano - Vale do Xingu. Todos os direitos reservados.</p>
         </div>
     </footer>
 

@@ -105,7 +105,7 @@
                     <img
                         src="{{ \App\Models\LandingPageSection::darkLogoUrl() }}"
                         alt="Logomarca Melhores do Ano"
-                        class="w-auto max-w-[90vw] h-28 sm:h-40 md:h-52 lg:h-64 xl:h-72 mx-auto drop-shadow-2xl object-contain"
+                        class="w-auto max-w-[92vw] h-[18rem] sm:h-72 md:h-80 lg:h-[22rem] mx-auto drop-shadow-2xl object-contain"
                     >
                 </div>
 

@@ -98,7 +98,7 @@
             <div class="flex justify-between items-center h-20 sm:h-24">
                 <div class="flex items-center">
                     <a href="{{ route('home') }}" class="flex items-center space-x-3">
-                        <img src="{{ asset('files/Logomarca Melhores do Ano 2025.webp') }}" alt="Logomarca Melhores do Ano" class="h-14 sm:h-20">
+                        <img src="{{ \App\Models\LandingPageSection::lightLogoUrl() }}" alt="Logomarca Melhores do Ano" class="h-14 sm:h-20">
                     </a>
                 </div>
                 <!-- Mobile menu button -->
@@ -376,7 +376,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
             <div class="text-center">
                 <a href="{{ route('home') }}" class="inline-block">
-                    <img src="{{ asset('files/Logomarca Melhores do Ano 2025.webp') }}" alt="Logomarca Melhores do Ano" class="h-12 mx-auto mb-4">
+                    <img src="{{ \App\Models\LandingPageSection::lightLogoUrl() }}" alt="Logomarca Melhores do Ano" class="h-12 mx-auto mb-4">
                 </a>
                 <p class="text-gray-600 text-sm">
                     © {{ date('Y') }} Melhores do Ano. Todos os direitos reservados.

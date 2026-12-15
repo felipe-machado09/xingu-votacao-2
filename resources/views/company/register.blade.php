@@ -4,11 +4,39 @@
 
 @section('content')
 <div class="max-w-2xl mx-auto px-4">
-    <div class="text-center mb-8">
-        <img src="{{ \App\Models\LandingPageSection::logoUrl() }}" alt="Melhores do Ano" class="h-28 sm:h-36 mx-auto mb-4">
+    <div class="text-center mb-6 sm:mb-8">
+        {{-- Fundo claro: logo preta --}}
+        <img
+            src="{{ \App\Models\LandingPageSection::lightLogoUrl() }}"
+            alt="Melhores do Ano"
+            class="w-auto max-w-[92vw] h-[18rem] sm:h-72 md:h-80 mx-auto mb-4 object-contain"
+        >
         <h1 class="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">Cadastro de Empresa</h1>
         <p class="text-gray-600">Cadastre sua empresa e escolha as categorias em que deseja participar. Os campos com * são obrigatórios.</p>
     </div>
+
+    @if($regulationUrl = \App\Models\LandingPageSection::regulationUrl())
+        <div class="mb-6 rounded-2xl border-2 border-red-200 bg-red-50 p-4 sm:p-5">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                <div class="flex-1">
+                    <p class="font-bold text-red-800 text-lg">Regulamento da campanha</p>
+                    <p class="text-sm text-red-700 mt-1">Leia as regras de participação antes de enviar o cadastro da sua empresa.</p>
+                </div>
+                <a
+                    href="{{ $regulationUrl }}"
+                    target="_blank"
+                    rel="noopener"
+                    class="inline-flex items-center justify-center gap-2 shrink-0 bg-red-600 hover:bg-red-700 text-white font-bold rounded-xl px-5 py-3 shadow-sm"
+                >
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    Ver regulamento
+                </a>
+            </div>
+        </div>
+    @endif
+
     <form method="POST" action="{{ route('company.register.store') }}" enctype="multipart/form-data" class="bg-white p-5 sm:p-8 rounded-2xl shadow space-y-6">
         @csrf
         <div>
@@ -60,7 +88,14 @@
         </div>
         <label class="flex gap-3 items-start text-sm text-gray-600">
             <input type="checkbox" name="lgpd" value="1" required @checked(old('lgpd')) class="mt-1 h-4 w-4 shrink-0 accent-red-600">
-            <span>Autorizo o uso destes dados para o cadastro e a participação da empresa na votação. *</span>
+            <span>
+                Autorizo o uso destes dados para o cadastro e a participação da empresa na votação.
+                @if($regulationUrl = \App\Models\LandingPageSection::regulationUrl())
+                    Concordo com o
+                    <a href="{{ $regulationUrl }}" target="_blank" rel="noopener" class="text-red-600 font-semibold underline underline-offset-2 hover:text-red-700">regulamento</a>.
+                @endif
+                *
+            </span>
         </label>
         @error('lgpd')<p class="text-sm text-red-600">{{ $message }}</p>@enderror
         <div class="flex flex-col sm:flex-row sm:items-center gap-4 pt-2">

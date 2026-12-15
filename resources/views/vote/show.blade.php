@@ -71,7 +71,7 @@
             <div class="flex justify-between items-center h-20 sm:h-24">
                 <div class="flex items-center">
                     <a href="{{ route('home') }}">
-                        <img src="{{ \App\Models\LandingPageSection::logoUrl() }}" alt="Logomarca Melhores do Ano" class="h-14 sm:h-20">
+                        <img src="{{ \App\Models\LandingPageSection::lightLogoUrl() }}" alt="Logomarca Melhores do Ano" class="h-14 sm:h-20">
                     </a>
                 </div>
                 <!-- Mobile menu button -->

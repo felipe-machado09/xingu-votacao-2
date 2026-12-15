@@ -59,6 +59,11 @@ class LandingPageSection extends Model
         return $image ? asset('storage/'.$image) : asset('img/logo.webp');
     }
 
+    public static function darkLogoUrl(): string
+    {
+        return asset('img/Logomarca Melhores do Ano 2026 Branca.png');
+    }
+
     public static function votingEndsAt(): ?\Illuminate\Support\Carbon
     {
         $campaign = static::getByKey('campaign');

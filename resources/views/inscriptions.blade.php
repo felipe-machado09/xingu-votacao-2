@@ -103,9 +103,9 @@
             <div class="w-full max-w-3xl mx-auto text-center">
                 <div class="mb-8 sm:mb-10 animate-scale-in">
                     <img
-                        src="{{ \App\Models\LandingPageSection::logoUrl() }}"
+                        src="{{ \App\Models\LandingPageSection::darkLogoUrl() }}"
                         alt="Logomarca Melhores do Ano"
-                        class="h-40 sm:h-52 md:h-60 mx-auto drop-shadow-2xl"
+                        class="w-auto max-w-[90vw] h-28 sm:h-40 md:h-52 lg:h-64 xl:h-72 mx-auto drop-shadow-2xl object-contain"
                     >
                 </div>
 
@@ -152,25 +152,15 @@
             </div>
         </section>
 
+        @if($sponsors->isNotEmpty())
         <section class="px-4 sm:px-6 pb-14 sm:pb-20">
             <div class="max-w-5xl mx-auto">
                 <h2 class="text-2xl sm:text-3xl font-bold text-center mb-8 sm:mb-10 scroll-fade">
                     {{ $sections['sponsors']->title ?? 'Patrocinadores' }}
                 </h2>
-                @php
-                    $displaySponsors = collect();
-                    if ($sponsors->count() > 0) {
-                        while ($displaySponsors->count() < 6) {
-                            foreach ($sponsors as $sponsor) {
-                                $displaySponsors->push($sponsor);
-                                if ($displaySponsors->count() >= 6) break;
-                            }
-                        }
-                    }
-                @endphp
-                <div class="{{ $displaySponsors->isEmpty() ? 'flex flex-wrap justify-center gap-4 sm:gap-6' : 'grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 sm:gap-6 items-center justify-items-center' }}">
-                    @forelse($displaySponsors as $index => $sponsor)
-                    <div class="sponsor-card p-4 w-full max-w-[140px] aspect-square flex items-center justify-center scroll-fade" style="transition-delay: {{ $index * 60 }}ms">
+                <div class="flex flex-wrap justify-center gap-4 sm:gap-6 items-center">
+                    @foreach($sponsors as $index => $sponsor)
+                    <div class="sponsor-card p-4 w-[120px] sm:w-[140px] aspect-square flex items-center justify-center scroll-fade" style="transition-delay: {{ $index * 60 }}ms">
                         @if($sponsor->logo_path)
                         <a href="{{ $sponsor->website }}" target="_blank" rel="noopener noreferrer" class="block w-full h-full flex items-center justify-center">
                             <img src="{{ asset('storage/' . $sponsor->logo_path) }}" alt="{{ $sponsor->name }}" class="max-w-full max-h-20 object-contain">
@@ -179,16 +169,11 @@
                         <span class="text-gray-500 text-xs text-center">{{ $sponsor->name }}</span>
                         @endif
                     </div>
-                    @empty
-                    @for($i = 0; $i < 3; $i++)
-                    <div class="sponsor-card p-4 w-[120px] sm:w-[140px] aspect-square flex items-center justify-center border border-dashed border-gray-300 scroll-fade">
-                        <span class="text-gray-400 text-xs">Logo</span>
-                    </div>
-                    @endfor
-                    @endforelse
+                    @endforeach
                 </div>
             </div>
         </section>
+        @endif
     </main>
 
     <footer class="border-t border-white/10 px-4 sm:px-6 py-10">
